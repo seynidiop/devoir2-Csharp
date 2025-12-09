@@ -1,0 +1,89 @@
+@using EtoileBank.Models
+@model EtoileBank.Controllers.AccountDetailsViewModel
+@{
+    ViewData["Title"] = "Détail compte";
+}
+
+<h2>Détail compte</h2>
+
+<form method="get" asp-controller="Account" asp-action="Details" class="small-form">
+    <label for="accountNumber">Numéro du compte</label>
+    <input id="accountNumber" name="accountNumber" value="@ViewBag.AccountNumber" placeholder="Ex: ACC0001" />
+    <button type="submit">OK</button>
+</form>
+
+@if(ViewBag.NotFound == true)
+{
+    <div class="notice">Compte non trouvé pour le numéro '@ViewBag.AccountNumber'</div>
+}
+else if (Model?.Account == null)
+{
+    <div class="hint">Entrez le numéro du compte puis cliquez sur OK pour afficher les informations.</div>
+}
+else
+{
+    <section class="account-info">
+        <h3>Informations du compte</h3>
+        <p><strong>Numéro:</strong> @Model.Account.AccountNumber</p>
+        <p><strong>Propriétaire:</strong> @Model.Account.OwnerName</p>
+        <p><strong>Solde:</strong> @string.Format("{0:N2}", Model.Account.Balance)</p>
+        <p><strong>Créé le:</strong> @Model.Account.CreatedAt.ToString("yyyy-MM-dd")</p>
+    </section>
+
+    <section class="stats">
+        <h3>Statistiques</h3>
+        <p>Total dépôts: @string.Format("{0:N2}", ViewBag.Stats.TotalDeposits)</p>
+        <p>Total retraits: @string.Format("{0:N2}", ViewBag.Stats.TotalWithdrawals)</p>
+        <p>Nombre dépôts: @ViewBag.Stats.CountDeposits</p>
+        <p>Nombre retraits: @ViewBag.Stats.CountWithdrawals</p>
+    </section>
+
+    <section class="transactions">
+        <h3>Historique des transactions</h3>
+
+        <form method="get" class="filter-form">
+            <input type="hidden" name="accountNumber" value="@Model.Account.AccountNumber" />
+            <label>Filtrer:</label>
+            <select name="filter" onchange="this.form.submit()">
+                <option value="All" @(ViewBag.Filter=="All"?"selected":"")>Tous</option>
+                <option value="Deposit" @(ViewBag.Filter=="Deposit"?"selected":"")>Dépôts</option>
+                <option value="Withdrawal" @(ViewBag.Filter=="Withdrawal"?"selected":"")>Retraits</option>
+            </select>
+        </form>
+
+        <table class="table">
+            <thead><tr><th>Date</th><th>Type</th><th>Montant</th><th>Description</th></tr></thead>
+            <tbody>
+            @foreach(var t in Model.Transactions)
+            {
+                <tr>
+                    <td>@t.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@t.Type</td>
+                    <td>@string.Format("{0:N2}", t.Amount)</td>
+                    <td>@t.Description</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            @{
+                var page = (int)ViewBag.Page;
+                var totalPages = (int)ViewBag.TotalPages;
+                var acct = Model.Account.AccountNumber;
+            }
+            @if(totalPages > 1)
+            {
+                if (page > 1)
+                {
+                    <a href="?accountNumber=@acct&filter=@ViewBag.Filter&page=@(page-1)">Précédent</a>
+                }
+                <span>Page @page / @totalPages</span>
+                if (page < totalPages)
+                {
+                    <a href="?accountNumber=@acct&filter=@ViewBag.Filter&page=@(page+1)">Suivant</a>
+                }
+            }
+        </div>
+    </section>
+}

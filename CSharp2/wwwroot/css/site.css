@@ -1,0 +1,14 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f6f6f6; color:#222; }
+.site-header { background:#004466; color:white; padding:16px; }
+.site-header h1 { margin:0; font-size:20px; }
+.container { padding:20px; max-width:900px; margin:20px auto; background:white; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.05); }
+.small-form { margin-bottom:16px; }
+.small-form input { padding:6px 8px; width:220px; margin-right:8px; }
+.table { width:100%; border-collapse:collapse; margin-top:12px; }
+.table th, .table td { padding:8px 6px; border-bottom:1px solid #eee; text-align:left; }
+.notice { background:#ffeeee; padding:10px; border:1px solid #ffcccc; border-radius:4px; }
+.hint { color:#666; padding:8px; }
+.account-info, .stats, .transactions { margin-top:12px; }
+.filter-form { margin-bottom:8px; }
+.pagination { margin-top:8px; }
+.site-footer { text-align:center; padding:12px; font-size:13px; color:#666; }

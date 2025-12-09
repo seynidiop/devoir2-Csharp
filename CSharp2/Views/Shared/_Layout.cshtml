@@ -1,0 +1,24 @@
+@{
+    Layout = null;
+    var title = ViewData["Title"] ?? "Etoile Bank";
+}
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title</title>
+    <link rel="stylesheet" href="/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <h1>Etoile Bank - Gestion Comptes</h1>
+        <nav><a href="/">Accueil</a> | <a href="/Account/Details">Détail compte</a></nav>
+    </header>
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer class="site-footer">&copy; Etoile Bank</footer>
+</body>
+</html>
